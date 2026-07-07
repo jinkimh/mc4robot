@@ -1,0 +1,12 @@
+[submodule "mc4ros2/tools/performance_test"]
+	path = mc4ros2/tools/performance_test
+	url = https://gitlab.com/ApexAI/performance_test.git
+	branch = master
+[submodule "mc4ros2/tools/ros2_tracing"]
+	path = mc4ros2/tools/ros2_tracing
+	url = https://github.com/ros2/ros2_tracing.git
+	branch = rolling
+[submodule "mc4ros2/tools/tracetools_analysis"]
+	path = mc4ros2/tools/tracetools_analysis
+	url = https://github.com/ros-tracing/tracetools_analysis.git
+	branch = rolling

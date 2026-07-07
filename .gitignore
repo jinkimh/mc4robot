@@ -1,0 +1,41 @@
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node/Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ROS/colcon/build outputs
+build/
+install/
+log/
+.tracing_overlay/
+
+# Runtime/generated MC4ROS2 data
+sessions/
+artifacts/
+exports/
+*.zip
+
+# Local agent/tool state
+.gstack/
+.review-artifacts/
+.agents/
+.codex/
+.claude/
+
+# Nested vendored repository metadata
+**/.git/

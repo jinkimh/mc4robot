@@ -1,0 +1,32 @@
+name: mc4ros2
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: mc4ros2-web/backend/Dockerfile
+    container_name: mc4ros2-backend
+    environment:
+      SESSIONS_BASE_DIR: /data/sessions
+      HOST: 0.0.0.0
+      PORT: 8000
+      CORS_ORIGINS: '["http://localhost:8080","http://127.0.0.1:8080"]'
+    volumes:
+      - mc4ros2_sessions:/data/sessions
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mc4ros2-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  mc4ros2_sessions:

@@ -1,0 +1,20 @@
+version: "1.0"
+topics:
+  - name: /camera/image_raw
+    rmw: rmw_cyclonedds_cpp
+    model: periodic
+    period_ms: 33.0
+    jitter_ms: 2.0
+    source_type: sample_data
+  - name: /detections
+    rmw: rmw_cyclonedds_cpp
+    model: sporadic
+    minimum_interarrival_ms: 30.0
+    burst_size: 1
+    source_type: sample_data
+  - name: /cmd_vel
+    rmw: rmw_cyclonedds_cpp
+    model: sporadic
+    minimum_interarrival_ms: 20.0
+    burst_size: 1
+    source_type: sample_data

@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "bench_camera",
+      "package": "bench_camera_pkg",
+      "executable": "camera_node",
+      "namespace": "/bench",
+      "publishers": ["/camera/image_raw"],
+      "subscribers": [],
+      "executor": "single_threaded",
+      "callback_groups": ["MutuallyExclusive"]
+    },
+    {
+      "id": "bench_perception",
+      "package": "bench_perception_pkg",
+      "executable": "perception_node",
+      "namespace": "/bench",
+      "publishers": ["/detections"],
+      "subscribers": ["/camera/image_raw"],
+      "executor": "single_threaded",
+      "callback_groups": ["Reentrant"]
+    },
+    {
+      "id": "bench_controller",
+      "package": "bench_control_pkg",
+      "executable": "controller_node",
+      "namespace": "/bench",
+      "publishers": ["/cmd_vel"],
+      "subscribers": ["/detections"],
+      "executor": "single_threaded",
+      "callback_groups": ["MutuallyExclusive"]
+    }
+  ],
+  "topics": [
+    {
+      "name": "/camera/image_raw",
+      "type": "sensor_msgs/msg/Image",
+      "publishers": ["bench_camera"],
+      "subscribers": ["bench_perception"],
+      "qos": {"reliability": "RELIABLE", "durability": "VOLATILE", "depth": 10}
+    },
+    {
+      "name": "/detections",
+      "type": "std_msgs/msg/String",
+      "publishers": ["bench_perception"],
+      "subscribers": ["bench_controller"],
+      "qos": {"reliability": "RELIABLE", "durability": "VOLATILE", "depth": 10}
+    },
+    {
+      "name": "/cmd_vel",
+      "type": "geometry_msgs/msg/Twist",
+      "publishers": ["bench_controller"],
+      "subscribers": [],
+      "qos": {"reliability": "RELIABLE", "durability": "VOLATILE", "depth": 10}
+    }
+  ],
+  "meta": {
+    "ros_distro": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "platform": "Linux"
+  }
+}

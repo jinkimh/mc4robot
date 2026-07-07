@@ -1,0 +1,16 @@
+.git
+.claude
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.DS_Store
+mc4ros2-web/frontend/node_modules/
+mc4ros2-web/frontend/dist/
+mc4ros2-web/frontend/.vite/
+mc4ros2-web/frontend/tsconfig.tsbuildinfo
+mc4ros2-web/backend/.venv/
+mc4ros2-web/backend/.ruff_cache/
+.mc4ros2/

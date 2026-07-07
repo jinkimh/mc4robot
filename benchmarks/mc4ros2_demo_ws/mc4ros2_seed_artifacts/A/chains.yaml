@@ -1,0 +1,17 @@
+chains:
+  - id: chain_1
+    name: image_to_cmd_vel
+    nodes:
+      - bench_camera
+      - bench_perception
+      - bench_controller
+    topics:
+      - /camera/image_raw
+      - /detections
+      - /cmd_vel
+    trigger:
+      type: periodic
+      period_ms: 33.0
+    deadline_ms: 100.0
+    rationale: Demo critical camera-to-control chain for MVP readiness testing.
+    source: sample_data

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>bench_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch fixture for the MC4ROS2 demo benchmark workspace.</description>
+  <maintainer email="demo@example.com">MC4ROS2 Demo</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>bench_camera_pkg</exec_depend>
+  <exec_depend>bench_control_pkg</exec_depend>
+  <exec_depend>bench_perception_pkg</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

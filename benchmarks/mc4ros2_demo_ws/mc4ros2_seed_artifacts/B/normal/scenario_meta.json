@@ -1,0 +1,6 @@
+{
+  "scenario": "normal",
+  "source_type": "sample_data",
+  "runs": 1200,
+  "notes": "Synthetic MVP fixture data for readiness UI demonstration."
+}

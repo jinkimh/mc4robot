@@ -1,0 +1,22 @@
+version: "1.0"
+policy:
+  minimum_sample_count: 1000
+tasks:
+  - task_id: task_camera_publish
+    node: bench_camera
+    wcet_us: 6000
+    bound_kind: observed_upper_bound
+    source_type: sample_data
+    sample_count: 1200
+  - task_id: task_perception_image
+    node: bench_perception
+    wcet_us: 18000
+    bound_kind: observed_upper_bound
+    source_type: sample_data
+    sample_count: 1200
+  - task_id: task_controller_detection
+    node: bench_controller
+    wcet_us: 7000
+    bound_kind: observed_upper_bound
+    source_type: sample_data
+    sample_count: 1200

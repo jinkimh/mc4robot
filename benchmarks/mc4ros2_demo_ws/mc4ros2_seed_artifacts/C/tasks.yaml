@@ -1,0 +1,24 @@
+version: "1.0"
+tasks:
+  - id: task_camera_publish
+    node: bench_camera
+    callback: on_timer
+    chain_ids: [chain_1]
+    wcet:
+      C_wc_us: 6000
+    period_ms: 33.0
+    source_type: sample_data
+  - id: task_perception_image
+    node: bench_perception
+    callback: on_image
+    chain_ids: [chain_1]
+    wcet:
+      C_wc_us: 18000
+    source_type: sample_data
+  - id: task_controller_detection
+    node: bench_controller
+    callback: on_detection
+    chain_ids: [chain_1]
+    wcet:
+      C_wc_us: 7000
+    source_type: sample_data

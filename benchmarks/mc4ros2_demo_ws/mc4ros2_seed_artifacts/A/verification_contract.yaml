@@ -1,0 +1,13 @@
+version: "1.0"
+assumptions:
+  executor_model: single_threaded
+  callback_group_semantics: declared_in_source
+  environment:
+    ros_distro: humble
+    rmw: rmw_cyclonedds_cpp
+properties:
+  - id: prop_chain_1_deadline
+    chain_id: chain_1
+    property: end_to_end_latency_ms <= 100.0
+    deadline_ms: 100.0
+    source: sample_data

@@ -1,0 +1,25 @@
+version: "1.0"
+contracts:
+  - topic: /camera/image_raw
+    reliability: RELIABLE
+    durability: VOLATILE
+    depth: 10
+    deadline_ms: 33.0
+    lifespan_ms: 100.0
+  - topic: /detections
+    reliability: RELIABLE
+    durability: VOLATILE
+    depth: 10
+    deadline_ms: 40.0
+    lifespan_ms: 100.0
+  - topic: /cmd_vel
+    reliability: RELIABLE
+    durability: VOLATILE
+    depth: 10
+    deadline_ms: 20.0
+    lifespan_ms: 100.0
+analysis_scope:
+  chains:
+    - chain_1
+  rmw: rmw_cyclonedds_cpp
+  executor_model: single_threaded
