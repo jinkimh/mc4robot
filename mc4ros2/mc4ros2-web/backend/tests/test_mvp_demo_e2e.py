@@ -1,3 +1,6 @@
+from io import BytesIO
+import zipfile
+
 import httpx
 import pytest
 import pytest_asyncio
@@ -67,4 +70,27 @@ async def test_demo_seed_readiness_acknowledge_export_flow(client):
     download_response = await client.get(f"/api/session/{session_id}/export/download")
     assert download_response.status_code == 200
     assert "application/zip" in download_response.headers["content-type"]
-    assert download_response.content.startswith(b"PK")
+    content_disposition = download_response.headers["content-disposition"]
+    assert "attachment" in content_disposition
+    assert f'stage_e_input_{session_id[:8]}.zip' in content_disposition
+    if "content-length" in download_response.headers:
+        assert int(download_response.headers["content-length"]) == len(
+            download_response.content
+        )
+
+    with zipfile.ZipFile(BytesIO(download_response.content)) as bundle:
+        bundle_names = set(bundle.namelist())
+
+    assert {
+        "readiness_result.json",
+        "evidence_index.json",
+        "pipeline_summary.md",
+    }.issubset(bundle_names)
+
+
+@pytest.mark.asyncio
+async def test_download_missing_session_returns_404(client):
+    response = await client.get("/api/session/not-a-session/export/download")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Session not found"

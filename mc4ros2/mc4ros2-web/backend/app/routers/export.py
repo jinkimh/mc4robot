@@ -162,6 +162,7 @@ async def generate_bundle(session_id: str, request: AcknowledgementRequest | Non
 
 @router.get("/download")
 async def download_bundle(session_id: str):
+    _ensure_session(session_id)
     export_dir = session_store.get_stage_dir(session_id, "export")
     zip_path = export_dir / "stage_e_input.zip"
     if not zip_path.exists():
