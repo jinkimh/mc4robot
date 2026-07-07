@@ -49,4 +49,5 @@ environment:
 
 - 현재 `backend/Dockerfile`은 웹 백엔드 실행 기준입니다.
 - Stage B/C/D를 실측 모드로 완전 사용하려면 컨테이너에 ROS2/LTTng/performance_test 런타임을 추가 설치해야 합니다.
-- 해당 런타임이 없으면 코드상 fallback(mock/synthetic) 경로로 동작할 수 있습니다.
+- Real Evidence preflight는 `ros2`, `lttng`, `babeltrace2`, Python `tracetools_analysis`, `performance_report`를 확인합니다. 컨테이너에 해당 런타임이 없으면 실측 실행 전 preflight가 실패합니다.
+- Docker 기본 구성은 웹 백엔드 검증과 데모 시드 흐름에 적합합니다. 실제 ROS2 tracing/performance 측정은 native ROS2 환경 또는 위 런타임을 확장한 이미지에서 실행하는 것을 권장합니다.

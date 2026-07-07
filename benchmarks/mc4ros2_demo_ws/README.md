@@ -36,14 +36,18 @@ Expected Stage A result:
 
 ## Optional Stage E Seed Artifacts
 
-After creating or opening a session in the web UI, copy sample artifacts into the
-session directory:
+After creating or opening a session in the web UI, use the Export/Readiness
+view's `Load Demo Seed` action. It calls:
+
+```text
+POST /api/session/<session_id>/export/demo-seed
+```
+
+The seed data is intentionally marked as sample evidence, so the readiness gate
+should show warnings that can be acknowledged instead of blocking failures.
+
+For direct filesystem tests, the same fixture can still be copied manually:
 
 ```bash
 python3 benchmarks/mc4ros2_demo_ws/scripts/seed_mvp_artifacts.py /tmp/mc4ros2-sessions/<session_id>
 ```
-
-Then open the Export/Readiness view. The seed data is intentionally marked as
-sample evidence, so the readiness gate should show warnings that can be
-acknowledged instead of blocking failures.
-

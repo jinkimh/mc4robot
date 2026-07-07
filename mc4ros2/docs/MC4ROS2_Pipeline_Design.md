@@ -37,8 +37,12 @@
 | `tasks.yaml` | C | 태스크셋: C_wc, J_wc, B_wc, trigger, group, executor |
 | `e2e.csv` | C | 체인별 E2E latency 분포/상한 |
 | `bounds_report.md` | C | 상한 민감도 리포트 |
+| `verification_contract.yaml` | C | 모델체커가 사용할 verification property와 deadline 계약 |
+| `timing_bounds.yaml` | C | WCET/E2E bound와 provenance 요약 |
 | `arrival_model.yaml` | D | 토픽별 도착/버스트 모델 |
 | `rmw_sensitivity.md` | D | RMW별 통신 특성 차이 |
+| `readiness_result.json` | E | Stage E export 가능 여부, FAIL/WARN, acknowledgement 상태 |
+| `evidence_index.json` | E | artifact field별 source/provenance/quality lookup |
 
 ---
 
@@ -89,6 +93,7 @@
 | **C-Reducer** | tracetools_analysis 래퍼 + 상한화 엔진 | Python + pandas |
 | **D-Planner** | performance_test 실행 + arrival_model 생성 | Python subprocess |
 | **Artifact Store** | 세션별 파일 저장/버전 관리 | 로컬 파일시스템 |
+| **Readiness/Evidence Engine** | Stage E 입력 검증, WARN acknowledgement, evidence index 생성 | Python |
 | **Export Engine** | Stage E 입력 패키지 번들링 | Python + zip |
 
 ---
@@ -657,6 +662,8 @@ topics:
 ```
 stage_e_input_{session_id}/
 ├── tasks.yaml              ← C 산출물 (핵심)
+├── timing_bounds.yaml      ← C 산출물 (핵심)
+├── verification_contract.yaml ← C 산출물 (핵심)
 ├── arrival_model.yaml      ← D 산출물 (핵심)
 ├── qos_contract.yaml       ← A 산출물 (핵심)
 ├── graph.json              ← A 산출물
@@ -668,6 +675,8 @@ stage_e_input_{session_id}/
 │   ├── normal.json
 │   ├── max_load.json
 │   └── burst.json
+├── readiness_result.json   ← export gate 결과와 WARN acknowledgement
+├── evidence_index.json     ← artifact field별 provenance lookup
 └── pipeline_summary.md     ← 자동 생성 요약
 ```
 
@@ -725,6 +734,9 @@ Export 전 자동 검증:
 | QoS–도착 모델 매칭 | arrival_model의 토픽이 qos_contract에 존재하는가 |
 | deadline 정의 | 모든 체인에 deadline_ms가 지정되었는가 |
 | 샘플 수 경고 | 최소 샘플 수 미달 태스크 경고 |
+| evidence provenance | sample/synthetic/seed/manual override evidence가 명시되었는가 |
+| RMW 일관성 | `arrival_model.yaml`과 `rmw_sensitivity.md`의 RMW가 충돌하지 않는가 |
+| WARN acknowledgement | export 전에 사용자가 WARN risk를 승인했는가 |
 
 ---
 
@@ -826,7 +838,10 @@ GET  /api/session/{id}/artifacts/arrival_model.yaml
 # Export
 POST /api/session/{id}/export        → Stage E 번들 생성
 GET  /api/session/{id}/export/download → ZIP 다운로드
-GET  /api/session/{id}/export/checklist → 호환성 검사 결과
+GET  /api/session/{id}/export/checklist → legacy 호환성 검사 결과
+GET  /api/session/{id}/export/readiness → readiness gate 결과
+POST /api/session/{id}/export/acknowledge → WARN acknowledgement 저장
+POST /api/session/{id}/export/demo-seed → MVP demo seed artifacts 생성
 ```
 
 ### 6.2 WebSocket

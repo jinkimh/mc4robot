@@ -141,6 +141,11 @@
 | `ros2 run performance_report generate_plots` | 실험 결과 시각화 |
 | `ros2 run performance_report generate_report` | HTML/MD 리포트 생성 |
 
+MC4ROS2 Real Evidence preflight는 Stage D 실측 실행 전에
+`performance_report` 실행 가능 여부를 확인한다. Docker 기본 이미지처럼
+이 패키지가 설치되지 않은 환경에서는 실측 실행을 시작하지 않고 preflight
+오류를 반환한다.
+
 #### 입력
 
 **실험 설정 YAML** (`cfg/runner/run_one_experiment.yaml`):
@@ -654,6 +659,23 @@ Jupyter Notebook / 사용자 정의 스크립트
 | **Stage B** (LTTng 추적) | `ros2_tracing` | ROS 2 노드 실행 중 트레이스 수집 |
 | **Stage C** (WCET 바운딩) | `tracetools_analysis` | 콜백 실행 시간 분포에서 최악 실행 시간 추출 |
 | **Stage D** (성능 보정) | `performance_test` | 다양한 QoS/부하 조건에서 레이턴시 측정 실험 |
+
+### 4.4 Real Evidence preflight 체크
+
+MC4ROS2 웹 파이프라인은 sample/demo seed와 실제 측정값을 구분한다. 실제
+evidence 실행을 요청할 때 backend preflight가 다음 도구를 확인한다.
+
+| 확인 대상 | 사용 단계 | 실패 시 동작 |
+|---|---|---|
+| `ros2` CLI | A/B 런타임 discovery와 tracing 실행 | 실측 실행 차단 |
+| `lttng` CLI | B LTTng trace session | 실측 실행 차단 |
+| `babeltrace2` CLI | CTF trace 읽기 | 실측 실행 차단 |
+| Python `tracetools_analysis` import | C trace reduction | 실측 실행 차단 |
+| `ros2 run performance_report ...` | D QoS/performance sweep | 실측 실행 차단 |
+
+Demo seed artifact는 위 도구 없이 readiness UI를 시험하기 위한 sample
+evidence이며, `readiness_result.json`과 `evidence_index.json`에서 sample
+provenance WARN으로 표시된다.
 
 ---
 

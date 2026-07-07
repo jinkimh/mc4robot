@@ -100,30 +100,30 @@
 
 ## 7. Readiness Gate
 
-- [ ] readiness check engine 구현
-- [ ] artifact existence checks 구현
-- [ ] chain deadline checks 구현
-- [ ] chain/task/topic cross-artifact consistency checks 구현
-- [ ] RMW consistency checks 구현
-- [ ] executor/callback group consistency checks 구현
+- [x] readiness check engine 구현
+- [x] artifact existence checks 구현
+- [x] chain deadline checks 구현
+- [x] chain/task/topic cross-artifact consistency checks 구현
+- [x] RMW consistency checks 구현
+- [x] executor/callback group consistency checks 구현
 - [ ] trace coverage checks 구현
-- [ ] sample count/confidence warning checks 구현
+- [x] sample count/confidence warning checks 구현
 - [ ] manual override listing 구현
-- [ ] uncertainty acknowledgement checks 구현
+- [x] uncertainty acknowledgement checks 구현
 - [ ] stale artifact checks 구현
 - [ ] partial failure export summary checks 구현
-- [ ] FAIL blocks export 정책 구현
-- [ ] WARN requires acknowledgement 정책 구현
-- [ ] `readiness_result.json` 생성 구현
+- [x] FAIL blocks export 정책 구현
+- [x] WARN requires acknowledgement 정책 구현
+- [x] `readiness_result.json` 생성 구현
 
 ## 8. Evidence Index And Export
 
-- [ ] artifact field to provenance lookup 구현
+- [x] artifact field to provenance lookup 구현
 - [ ] command/tool version/source reference 수집 구현
-- [ ] `evidence_index.json` 생성 구현
-- [ ] `pipeline_summary.md` 생성 구현
+- [x] `evidence_index.json` 생성 구현
+- [x] `pipeline_summary.md` 생성 구현
 - [ ] `stage_e_input.zip` manifest validation 구현
-- [ ] readiness gate 통과 시 export 구현
+- [x] readiness gate 통과 시 export 구현
 - [ ] export history 저장 구현
 
 ## 9. Frontend Product Surface
@@ -152,10 +152,10 @@
 - [ ] timing reducer tests 작성
 - [ ] bound kind safety tests 작성
 - [ ] uncertainty flag aggregation tests 작성
-- [ ] readiness gate PASS/FAIL/WARN tests 작성
+- [x] readiness gate PASS/FAIL/WARN tests 작성
 - [ ] export manifest tests 작성
 - [ ] frontend artifact viewer tests 작성
-- [ ] end-to-end MVP fixture test 작성
+- [x] end-to-end MVP fixture test 작성
 
 ## 11. Research/Business Validation
 

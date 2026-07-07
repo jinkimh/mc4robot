@@ -160,6 +160,13 @@ low confidence, sample 부족, RMW 불일치, chain coverage 부족 같은 WARN�
 - export bundle에 readiness result와 acknowledgement를 포함한다.
 - UI 문구는 "모든 검사 통과"가 아니라 "FAIL 없음, WARN 승인 필요"로 바꾼다.
 
+2026-07-07 `real-evidence-pipeline` branch 보완:
+
+- export readiness gate가 `readiness_result.json`을 생성하고 FAIL을 차단한다.
+- WARN acknowledgement가 export 전에 요구되며, acknowledgement 상태가 readiness 결과에 반영된다.
+- sample/demo seed evidence는 WARN으로 표시되고, `evidence_index.json` provenance와 함께 export된다.
+- 남은 과제는 append-only acknowledgement history, export history, artifact revision audit log를 세션 모델에 통합하는 것이다.
+
 ### P6. 세션이 감사 가능한 분석 기록이 아니다
 
 관련 요구사항:
@@ -317,8 +324,8 @@ blocking:
 | trace 실행 | Stage B 구현 존재 | command/evidence 기록 보강 필요 |
 | timing reduction | trace callback 분석 가능 | fallback/assumption 모델 재설계 필요 |
 | arrival model | performance_test 기반 생성 가능 | 실제 arrival evidence와 분리 필요 |
-| readiness check | 기본 checklist 존재 | WARN 승인/coverage 보강 필요 |
-| export | zip bundle 생성 가능 | audit metadata 포함 필요 |
+| readiness check | readiness gate와 WARN acknowledgement 구현 | trace coverage/stale artifact/audit history 보강 필요 |
+| export | zip bundle + readiness/evidence index 생성 가능 | append-only audit metadata 포함 필요 |
 
 ## 6. 권장 실행 순서
 
