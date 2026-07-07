@@ -145,9 +145,32 @@ cd /home/jin/ros2_prj/rl_f1tenth
 - Stage B는 `Preflight=ready`
 - 타깃 노드 실행과 백엔드 컨텍스트가 같은 `ROS_DOMAIN_ID`
 
-## 6. 자주 발생하는 문제와 해결
+## 6. Demo Seed와 Real Evidence의 차이
 
-### 6.1 `npm enoent ... package.json`
+`Load Demo Seed`는 MVP 화면과 ZIP 생성 흐름을 빠르게 확인하기 위한 기능입니다. 이 결과는 Stage B/C/D를 실제 ROS2 tracing/performance_test로 실행한 산출물이 아니므로 논문용 또는 최종 검증용 evidence로 취급하면 안 됩니다.
+
+Real Evidence 모드로 전환하려면 다음 조건이 모두 필요합니다.
+
+```bash
+cd /home/jin/prj_ws/mc4robot/mc4ros2
+./scripts/enable_all_tools.sh --install-system
+cd mc4ros2-web/backend
+./.venv/bin/python -c "import tracetools_analysis; import performance_report"
+source /opt/ros/humble/setup.bash
+ros2 run tracetools status
+```
+
+기대 상태:
+
+- `tracetools_analysis` import 성공
+- `performance_report` import 성공
+- `lttng --version` 성공
+- `babeltrace2 --version` 성공
+- tracing 상태가 enabled 또는 Stage B 실행 시 자동 활성화 가능 상태
+
+## 7. 자주 발생하는 문제와 해결
+
+### 7.1 `npm enoent ... package.json`
 
 원인: 프론트 폴더가 아닌 곳에서 `npm run dev` 실행.
 
@@ -159,7 +182,7 @@ cd "$PROJECT_ROOT/mc4ros2-web/frontend"
 npm run dev -- --host 0.0.0.0 --port 5173
 ```
 
-### 6.2 `Address already in use` (8000/5173)
+### 7.2 `Address already in use` (8000/5173)
 
 ```bash
 ss -ltnp | rg ":(8000|5173)\\b"
@@ -167,7 +190,7 @@ pkill -f "uvicorn app.main:app" || true
 pkill -f "vite --host 0.0.0.0 --port 5173" || true
 ```
 
-### 6.3 Vite `ENOSPC: System limit for number of file watchers reached`
+### 7.3 Vite `ENOSPC: System limit for number of file watchers reached`
 
 ```bash
 echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf
@@ -175,7 +198,7 @@ echo fs.inotify.max_user_instances=1024 | sudo tee -a /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-### 6.4 `Stage B preflight failed: Tracing disabled`
+### 7.4 `Stage B preflight failed: Tracing disabled`
 
 - `overlay setup` 경로 확인
 - source 순서 확인: ROS setup -> extra setup들 -> tracing overlay
@@ -186,21 +209,21 @@ ros2 run tracetools status
 lttng list -u
 ```
 
-### 6.5 `Callback WCET 샘플 0`
+### 7.5 `Callback WCET 샘플 0`
 
 주요 원인:
 - 콜백 이벤트가 없는 프리셋(`executor_queue`, `dds_latency`) 사용
 - tracing-enabled 환경/도메인 불일치
 - 타깃 노드 미실행
 
-### 6.6 Stage A 아티팩트 404 (`graph.json`, `chains.yaml`)
+### 7.6 Stage A 아티팩트 404 (`graph.json`, `chains.yaml`)
 
 - Stage A 스캔 완료 전이면 정상
 - Stage A 완료 후 재조회
 
-## 7. 운영 팁
+## 8. 운영 팁
 
-### 7.1 백엔드/프론트 재시작
+### 8.1 백엔드/프론트 재시작
 
 ```bash
 # backend
@@ -214,14 +237,14 @@ cd "$PROJECT_ROOT/mc4ros2-web/frontend"
 npm run dev -- --host 0.0.0.0 --port 5173
 ```
 
-### 7.2 세션 데이터 위치
+### 8.2 세션 데이터 위치
 
 - 기본: `~/.mc4ros2/sessions`
 - 컨텍스트: `~/.mc4ros2/contexts`
 
 세션이 너무 커지면 오래된 세션 정리 권장.
 
-## 8. Docker 실행(선택)
+## 9. Docker 실행(선택)
 
 `mc4ros2-web/DEPLOY_DOCKER.md` 참고.
 
