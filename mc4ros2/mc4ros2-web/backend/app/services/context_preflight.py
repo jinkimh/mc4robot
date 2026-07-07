@@ -15,6 +15,7 @@ from app.models.context import (
     PreflightStatus,
 )
 from app.stages.b_runner import verify_tracing_preflight
+from app.services.toolchain_probe import ProbeStatus, probe_real_evidence_toolchain
 
 
 def _build_ros_env(
@@ -47,6 +48,17 @@ def run_context_preflight(
         ros_domain_id=ctx.ros_domain_id,
         rmw_implementation=ctx.rmw_implementation,
     )
+
+    for probe in probe_real_evidence_toolchain():
+        check_id = f"toolchain.{probe.name}"
+        if probe.status == ProbeStatus.OK:
+            checks[check_id] = PreflightCheckStatus.OK
+        elif probe.status == ProbeStatus.WARN:
+            checks[check_id] = PreflightCheckStatus.WARN
+        else:
+            checks[check_id] = PreflightCheckStatus.FAIL
+            has_fail = True
+        messages.append(probe.message if not probe.detail else f"{probe.message}: {probe.detail}")
 
     if check_req.check_ros2_cli:
         try:
