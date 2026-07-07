@@ -26,8 +26,11 @@ log/
 
 # Runtime/generated MC4ROS2 data
 sessions/
-artifacts/
-exports/
+/artifacts/
+/exports/
+mc4ros2/mc4ros2-web/backend/sessions/
+mc4ros2/mc4ros2-web/backend/artifacts/
+mc4ros2/mc4ros2-web/backend/exports/
 *.zip
 
 # Local agent/tool state
