@@ -147,18 +147,23 @@ cd /home/jin/ros2_prj/rl_f1tenth
 
 ## 6. Demo Seed와 Real Evidence의 차이
 
-`Load Demo Seed`는 MVP 화면과 ZIP 생성 흐름을 빠르게 확인하기 위한 기능입니다. 이 결과는 Stage B/C/D를 실제 ROS2 tracing/performance_test로 실행한 산출물이 아니므로 논문용 또는 최종 검증용 evidence로 취급하면 안 됩니다.
+`Load Demo Seed`는 MVP 화면과 ZIP 생성 흐름을 빠르게 확인하기 위한 기능입니다. 이 결과는 Stage B/C/D를 실제 ROS2 tracing/performance_test로 실행한 산출물이 아니므로 논문용 또는 최종 검증용 실측 evidence(Real Evidence)로 취급하면 안 됩니다.
 
-Real Evidence 모드로 전환하려면 다음 조건이 모두 필요합니다.
+실측 evidence 모드로 전환하려면 목적에 맞는 setup variant를 선택합니다. `--install-system`은 system package와 backend Python tool을 설치하고, `--build-tracing-overlay`는 tracing-enabled overlay를 빌드하며, `--build-perf-test`는 Stage D용 real `performance_test`를 빌드합니다. `--install-system`은 `sudo`/`apt`를 통한 host-level package installation을 수행할 수 있습니다.
 
 ```bash
 cd /home/jin/prj_ws/mc4robot/mc4ros2
-./scripts/enable_all_tools.sh --install-system
+./scripts/enable_all_tools.sh --install-system --build-tracing-overlay --build-perf-test
 cd mc4ros2-web/backend
 ./.venv/bin/python -c "import tracetools_analysis; import performance_report"
+lttng --version
+babeltrace2 --version
 source /opt/ros/humble/setup.bash
+source /home/jin/prj_ws/mc4robot/mc4ros2/.tracing_overlay/ros2_tracing_humble/install/setup.bash
 ros2 run tracetools status
 ```
+
+Stage B preflight는 execution context의 overlay setup을 사용하므로, 수동 terminal 확인 결과와 GUI preflight 결과가 다르면 GUI preflight 결과를 기준으로 판단합니다.
 
 기대 상태:
 
