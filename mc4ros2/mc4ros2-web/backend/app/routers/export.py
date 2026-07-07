@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 from app.artifacts.checklist import run_checklist
@@ -166,8 +166,12 @@ async def download_bundle(session_id: str):
     zip_path = export_dir / "stage_e_input.zip"
     if not zip_path.exists():
         raise HTTPException(status_code=404, detail="Generate bundle first")
-    return FileResponse(
-        path=str(zip_path),
+    return Response(
+        content=zip_path.read_bytes(),
         media_type="application/zip",
-        filename=f"stage_e_input_{session_id[:8]}.zip",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="stage_e_input_{session_id[:8]}.zip"'
+            ),
+        },
     )
