@@ -236,6 +236,25 @@ def test_malformed_yaml_artifact_returns_shape_failure(tmp_path, monkeypatch):
     )
 
 
+def test_seed_arrival_model_is_warning_not_real_evidence(tmp_path, monkeypatch):
+    from app.artifacts.readiness import run_readiness
+
+    write_required_ready_artifacts(tmp_path)
+    write_yaml(
+        tmp_path / "D" / "arrival_model.yaml",
+        {
+            "source": "sample_data",
+            "topics": [{"name": "/camera/image", "rmw": "rmw_cyclonedds_cpp"}],
+        },
+    )
+    patch_readiness_store(tmp_path, monkeypatch)
+
+    result = run_readiness("session-a")
+
+    assert result.overall_status == "PASS_WITH_WARNINGS"
+    assert any(check.reason_code == "SAMPLE_EVIDENCE_USED" for check in result.checks)
+
+
 def test_minimal_ready_session_with_acknowledged_sample_data_warning_passes(tmp_session_dir, monkeypatch):
     from app.artifacts.readiness import run_readiness
 
@@ -244,7 +263,10 @@ def test_minimal_ready_session_with_acknowledged_sample_data_warning_passes(tmp_
 
     result = run_readiness(
         "session-a",
-        acknowledgements={"uncertainty.sample_data.arrival_model.yaml"},
+        acknowledgements={
+            "provenance.arrival_model",
+            "uncertainty.sample_data.arrival_model.yaml",
+        },
     )
 
     checks = checks_by_id(result)
@@ -273,6 +295,7 @@ def test_nested_scenario_meta_uncertainty_is_reported(tmp_session_dir, monkeypat
     result = run_readiness(
         "session-a",
         acknowledgements={
+            "provenance.arrival_model",
             "uncertainty.sample_data.arrival_model.yaml",
             "uncertainty.sample_data.scenario_meta/normal.json",
             "uncertainty.partial_failure.scenario_meta/normal.json",
